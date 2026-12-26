@@ -183,7 +183,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link href="/signup" className="w-full sm:w-auto">
                 <Button size="lg" className="w-full sm:w-auto bg-[#00B7A8] hover:bg-[#00998c] text-white font-bold h-12 px-6 rounded-xl">
-                  Claim Area Exclusivity
+                  Book 10-Min Live Demo
                 </Button>
               </Link>
               <Link href="/demo" className="w-full sm:w-auto">

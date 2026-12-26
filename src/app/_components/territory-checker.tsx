@@ -42,18 +42,18 @@ export function TerritoryChecker() {
         {/* Top Pill */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#00B7A8] text-xs font-bold uppercase tracking-widest mb-6 shadow-sm">
           <ShieldCheck className="w-4 h-4 text-[#00B7A8]" />
-          <span>Area Exclusivity License</span>
+          <span>Owned Clinic Brand • 0% Commission</span>
         </div>
 
         <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#0B132B] mb-4 tracking-tight leading-snug">
-          🔒 Your Specialty. Your Area. Protected.
+          Your Clinic. Your Patients. Your Brand.
           <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#00B7A8] via-emerald-600 to-[#00897B] mt-1">
-            One Clinic per Specialty in Each Local Area.
+            Built for Independent Specialty Centers.
           </span>
         </h2>
 
         <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
-          We limit Doctor Diary to one participating clinic per specialty in a defined local area. Check availability for your location.
+          Check setup slot availability for Dental, Eye, Skin/Hair, Ortho &amp; IVF clinics in your city. No aggregator listings, no commission per patient.
         </p>
 
         {/* PIN Code Search Form */}
@@ -103,19 +103,19 @@ export function TerritoryChecker() {
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-xs font-black uppercase tracking-wider text-[#00B7A8] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                      TERRITORY AVAILABLE
+                      ONBOARDING AVAILABLE
                     </span>
                     <span className="text-xs font-bold text-slate-500">{result.locationName}</span>
                   </div>
                   <h3 className="text-lg font-bold text-[#0B132B] mb-2">
-                    Area Exclusivity Slot Available
+                    Setup Slot Available for This Week
                   </h3>
                   <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4 font-medium">
-                    Your specialty's exclusive slot is currently available. Register your clinic today to secure your digital front desk and lock out competitors in this local area.
+                    Our onboarding team can deploy your branded booking portal, QR check-in kit, and live TV token queue in your clinic. Book a 10-minute phone demo to preview your clinic live.
                   </p>
                   <Link href="/signup">
                     <Button size="sm" className="bg-[#00B7A8] hover:bg-[#00998c] text-white font-bold rounded-xl px-5 h-10 text-xs shadow-md flex items-center gap-2">
-                      <span>Lock Your Territory Now</span>
+                      <span>Book 10-Min Live Demo</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Button>
                   </Link>
@@ -131,12 +131,12 @@ export function TerritoryChecker() {
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>The Philosophy</span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-black text-[#0B132B] mb-3 tracking-tight">Why do we limit access to one clinic per specialty?</h3>
+          <h3 className="text-xl sm:text-2xl font-black text-[#0B132B] mb-3 tracking-tight">Direct patient relationships, not marketplace listings.</h3>
           <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed mb-4">
-            Most software platforms want to sell to every single doctor in your city. They build directories that put your clinic right next to 10 of your competitors, forcing you to compete on price.
+            Marketplace platforms place your clinic right next to competing practices and charge commissions on bookings.
           </p>
           <p className="text-slate-600 text-sm sm:text-base font-medium leading-relaxed">
-            <strong className="text-[#0B132B]">We build monopolies, not marketplaces.</strong> By locking your local area, every patient searching for your specialty is driven exclusively to <i>your</i> clinic. If we sold our software to the doctor next door, it would dilute your value. That’s why we protect your territory. Your growth is our priority.
+            <strong className="text-[#0B132B]">Doctor Diary runs purely under your own clinic brand.</strong> Every QR scan, repeat visit, and follow-up link brings patients straight back to <i>your</i> clinic portal — 0% commission, 100% patient ownership.
           </p>
         </div>
 

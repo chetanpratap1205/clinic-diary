@@ -25,11 +25,13 @@ interface BillingOverviewProps {
   totalPaid: number;
 }
 
-import { PRICING_PLANS } from "@/lib/config/pricing";
+import { PRICING_PLANS, LEGACY_PLAN_LABELS } from "@/lib/config/pricing";
 
 export function BillingOverview({ activeSub, accessStatus, appointmentCount, totalPaid }: BillingOverviewProps) {
-  const planDetails = activeSub && activeSub.planId in PRICING_PLANS 
-    ? PRICING_PLANS[activeSub.planId as keyof typeof PRICING_PLANS] 
+  const planDetails = activeSub
+    ? activeSub.planId in PRICING_PLANS
+      ? PRICING_PLANS[activeSub.planId as keyof typeof PRICING_PLANS]
+      : LEGACY_PLAN_LABELS[activeSub.planId] ?? null
     : null;
 
   const renewalDate = activeSub?.currentPeriodEnd

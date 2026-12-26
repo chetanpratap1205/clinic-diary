@@ -2,7 +2,7 @@
 
 import { db } from "@/db";
 import { appointments, availability, availabilityOverrides, clinics, patients, subscriptions, followUps } from "@/db/schema";
-import { eq, and, ne, count, inArray, lte, desc } from "drizzle-orm";
+import { eq, and, ne, count, inArray, lte, desc, max } from "drizzle-orm";
 import { parseISO, getDay, format, addMinutes } from "date-fns";
 import { getClinicTodayDate, CLINIC_TIMEZONE } from "@/lib/timezone";
 import { toZonedTime } from "date-fns-tz";
@@ -146,7 +146,7 @@ export async function createBooking(
         patientId = existingPatient[0].id;
       } else {
         // --- Subscription & 10-Patient Trial Limit Check ---
-        const accessStatus = await getClinicAccessStatus(clinicId);
+        const accessStatus = await getClinicAccessStatus(clinicId, tx);
         if (!accessStatus.hasAccess) {
           throw new Error("This clinic is currently not accepting new patient registrations online.");
         }
@@ -229,7 +229,6 @@ export async function createBooking(
       } else {
         // Non-standard time (manual override, walk-in outside schedule):
         // Append after the highest existing token.
-        const { max } = await import("drizzle-orm");
         const [maxTokenData] = await tx
           .select({ maxToken: max(appointments.tokenNumber) })
           .from(appointments)
@@ -241,22 +240,65 @@ export async function createBooking(
       finalTokenNumber = nextToken;
       finalCancelToken = cancelToken;
 
-      // Insert the appointment and return the ID
-      const [newAppointment] = await tx.insert(appointments).values({
-        clinicId,
-        patientId,
-        patientName,
-        patientPhone,
-        patientEmail: patientEmail || null,
-        appointmentDate: dateStr,
-        appointmentTime: timeStr,
-        status: "confirmed",
-        tokenNumber: nextToken,
-        cancelToken,
-        acquisitionSource: acquisitionSource || null,
-      }).returning({ id: appointments.id });
+      // Check if there is an existing appointment in this slot to prevent unique constraint failure
+      const existingSlotAppt = await tx
+        .select({ id: appointments.id, status: appointments.status })
+        .from(appointments)
+        .where(
+          and(
+            eq(appointments.clinicId, clinicId),
+            eq(appointments.appointmentDate, dateStr),
+            eq(appointments.appointmentTime, timeStr)
+          )
+        )
+        .limit(1);
 
-      finalAppointmentId = newAppointment.id;
+      if (existingSlotAppt.length > 0) {
+        if (existingSlotAppt[0].status === "cancelled") {
+          // Re-activate previously cancelled slot appointment
+          const [updatedAppointment] = await tx
+            .update(appointments)
+            .set({
+              patientId,
+              patientName,
+              patientPhone,
+              patientEmail: patientEmail || null,
+              status: "confirmed",
+              tokenNumber: nextToken,
+              cancelToken,
+              acquisitionSource: acquisitionSource || null,
+              checkInTime: null,
+              consultationStartTime: null,
+              consultationEndTime: null,
+              notes: null,
+              feeCollected: null,
+              createdAt: new Date(),
+            })
+            .where(eq(appointments.id, existingSlotAppt[0].id))
+            .returning({ id: appointments.id });
+
+          finalAppointmentId = updatedAppointment.id;
+        } else {
+          throw new Error("This slot was just taken! Please select another time.");
+        }
+      } else {
+        // Insert new appointment and return the ID
+        const [newAppointment] = await tx.insert(appointments).values({
+          clinicId,
+          patientId,
+          patientName,
+          patientPhone,
+          patientEmail: patientEmail || null,
+          appointmentDate: dateStr,
+          appointmentTime: timeStr,
+          status: "confirmed",
+          tokenNumber: nextToken,
+          cancelToken,
+          acquisitionSource: acquisitionSource || null,
+        }).returning({ id: appointments.id });
+
+        finalAppointmentId = newAppointment.id;
+      }
     });
 
     if (!finalAppointmentId || !finalPatientId) {
@@ -310,19 +352,23 @@ export async function createBooking(
     
     if (clinicRecord.length > 0) {
       const clinic = clinicRecord[0];
-      const trackingUrl = `${process.env.NEXT_PUBLIC_BASE_URL || "https://doctordiary.in"}/track/${finalAppointmentId}`;
+      const trackingUrl = `${process.env.NEXT_PUBLIC_BASE_URL || "https://doctor.naturexpress.in"}/clinic/${clinic.slug}/track/${finalAppointmentId}`;
       
-      // Fire SMS notification
-      sendNotification("sms", "booking_confirmation", {
-        appointmentId: finalAppointmentId,
-        patientPhone,
-        patientName,
-        clinicName: clinic.name,
-        doctorName: clinic.doctorName,
-        appointmentDate: dateStr,
-        appointmentTime: timeStr,
-        trackingUrl,
-      });
+      // Fire SMS notification (awaiting ensures serverless execution context does not freeze before delivery)
+      try {
+        await sendNotification("sms", "booking_confirmation", {
+          appointmentId: finalAppointmentId,
+          patientPhone,
+          patientName,
+          clinicName: clinic.name,
+          doctorName: clinic.doctorName,
+          appointmentDate: dateStr,
+          appointmentTime: timeStr,
+          trackingUrl,
+        });
+      } catch (smsErr) {
+        console.error("SMS notification delivery error (booking preserved):", smsErr);
+      }
 
     }
 

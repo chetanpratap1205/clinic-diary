@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Watch 2-Min Product Demo | Doctor Diary - Smart Clinic Software",
     description:
-      "Automate 24/7 WhatsApp scheduling, AI e-prescriptions & 5-star Google reviews. Built universally for all medical & health specialties in India.",
+      "Branded clinic booking portal, live TV token queue, QR check-in & compliant follow-up recall. Built for specialty clinics in India.",
     url: `${BASE_URL}/demo`,
     siteName: "Doctor Diary",
     images: [
@@ -53,7 +53,7 @@ export default function DemoPage() {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     "name": "Doctor Diary 2-Minute Product Demo Walkthrough",
-    "description": "Watch how Doctor Diary automates patient scheduling, 2-way WhatsApp reminders, AI e-prescriptions, and 5-star Google reviews for all medical specialties.",
+    "description": "Watch how Doctor Diary powers branded booking portals, live TV token queues, digital Rx PDFs, and compliant patient follow-up recall for specialty clinics.",
     "thumbnailUrl": [`${BASE_URL}/icon-512.png`],
     "uploadDate": "2026-01-15T08:00:00+05:30",
     "duration": "PT2M",

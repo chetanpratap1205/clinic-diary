@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pratwi Solutions — Enterprise Strategic Presentation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      size: 1920px 1080px;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #FFFFFF;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide-page {
+      width: 1920px;
+      height: 1080px;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 64px 100px;
+      position: relative;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .tag {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #2563EB;
+      margin-bottom: 8px;
+    }
+
+    h1.hero {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #0F172A;
+    }
+
+    h2.action-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #475569;
+      line-height: 1.55;
+      max-width: 1300px;
+    }
+
+    .card {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .card-highlight {
+      background: #EFF6FF;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .card-success {
+      background: #ECFDF5;
+      border: 1.5px solid #A7F3D0;
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .pill-blue   { background: #DBEAFE; color: #1D4ED8; }
+    .pill-green  { background: #D1FAE5; color: #047857; }
+    .pill-amber  { background: #FEF3C7; color: #B45309; }
+    .pill-purple { background: #EDE9FE; color: #6D28D9; }
+    .pill-slate  { background: #F1F5F9; color: #334155; }
+
+    .ent-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid #E2E8F0;
+    }
+    .ent-table th {
+      background: #F1F5F9;
+      color: #1E293B;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1.5px solid #CBD5E1;
+    }
+    .ent-table td {
+      padding: 16px 20px;
+      font-size: 15px;
+      color: #334155;
+      border-bottom: 1px solid #E2E8F0;
+      background: #FFFFFF;
+    }
+    .ent-table tr:last-child td { border-bottom: none; }
+
+    .grid-bg {
+      background-image: radial-gradient(#E2E8F0 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide-page grid-bg">
+    <div style="max-width: 1400px; width: 100%; text-align: left;">
+      <div style="display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; background: #EFF6FF; border: 1.5px solid #BFDBFE; padding: 8px 18px; border-radius: 999px;">
+        <span style="color: #2563EB; font-weight: 800; font-size: 15px; letter-spacing: 0.08em;">PRATWI SOLUTIONS VENTURE STUDIO</span>
+      </div>
+      <h1 class="hero" style="margin-bottom: 20px;">
+        Architecting B2B Software Empires<br/>
+        <span style="color: #2563EB;">For India's Real Economy.</span>
+      </h1>
+      <p class="subtitle" style="margin-bottom: 44px;">
+        A high-margin B2B SaaS Foundry engineering specialized vertical operating systems for Tier-2 & Tier-3 clinical, automotive, tax, and agricultural enterprises.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 44px;">
+        <div class="card">
+          <div style="font-size: 13px; font-weight: 700; color: #2563EB; margin-bottom: 6px;">VENTURE STUDIO</div>
+          <div style="font-size: 22px; font-weight: 800; color: #0F172A;">5 Core Engines</div>
+          <div style="font-size: 14px; color: #64748B; margin-top: 6px;">Shared cloud & DB architecture</div>
+        </div>
+        <div class="card">
+          <div style="font-size: 13px; font-weight: 700; color: #059669; margin-bottom: 6px;">MARKET SIZE</div>
+          <div style="font-size: 22px; font-weight: 800; color: #0F172A;">₹1.3L Cr TAM</div>
+          <div style="font-size: 14px; color: #64748B; margin-top: 6px;">0.01% capture = ₹13 Cr ARR</div>
+        </div>
+        <div class="card">
+          <div style="font-size: 13px; font-weight: 700; color: #D97706; margin-bottom: 6px;">TICKET SIZES</div>
+          <div style="font-size: 22px; font-weight: 800; color: #0F172A;">₹1.5L – ₹18.5L</div>
+          <div style="font-size: 14px; color: #64748B; margin-top: 6px;">Upfront license + recurring AMC</div>
+        </div>
+        <div class="card">
+          <div style="font-size: 13px; font-weight: 700; color: #7C3AED; margin-bottom: 6px;">GOVERNANCE</div>
+          <div style="font-size: 22px; font-weight: 800; color: #0F172A;">100% IP Retained</div>
+          <div style="font-size: 14px; color: #64748B; margin-top: 6px;">95% absolute voting control</div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <span class="pill pill-blue">Seed Strategic Allocation</span>
+        <span class="pill pill-slate">Institutional Term Sheet</span>
+        <span style="font-size: 14px; color: #94A3B8; margin-left: 12px;">Pratwi Solutions Parent Entity | Confidential Investor Presentation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: THE PROBLEM (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1400px; width: 100%;">
+      <div class="tag">The Market Void</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">India's 700,000+ Tier-2 Operators Run on Paper & Chat, Leaving an Uncontested ₹1.3L Cr Digital Void</h2>
+      <p class="subtitle" style="margin-bottom: 32px;">While Tier-1 metros have oversaturated horizontal SaaS, Tier-2/3 business hubs suffer from zero dedicated enterprise tooling.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 28px;">
+        <div class="card">
+          <div style="font-size: 36px; margin-bottom: 12px;">🏥</div>
+          <div style="font-size: 20px; font-weight: 700; color: #0F172A; margin-bottom: 6px;">Clinical Healthcare</div>
+          <div style="font-size: 13px; font-weight: 700; color: #2563EB; margin-bottom: 12px;">500,000+ Clinics & Hospitals</div>
+          <p style="font-size: 15px; color: #475569; line-height: 1.6; margin-bottom: 18px;">90% of doctors manage records on paper slips or loose registers. ABDM digital compliance is mandated, but legacy hospital software is bloated and cost-prohibitive.</p>
+          <div style="font-size: 15px; font-weight: 700; color: #059669;">✓ Doctor Diary Solves This</div>
+        </div>
+        <div class="card">
+          <div style="font-size: 36px; margin-bottom: 12px;">🔧</div>
+          <div style="font-size: 20px; font-weight: 700; color: #0F172A; margin-bottom: 6px;">Automotive Services</div>
+          <div style="font-size: 13px; font-weight: 700; color: #2563EB; margin-bottom: 12px;">200,000+ Workshops & Dealers</div>
+          <p style="font-size: 15px; color: #475569; line-height: 1.6; margin-bottom: 18px;">Multi-bay workshops and dealerships track inventory, technician commissions, and customer follow-ups on notebooks. Rampant leakage of spare parts and billing fraud.</p>
+          <div style="font-size: 15px; font-weight: 700; color: #059669;">✓ Shyam Auto Solves This</div>
+        </div>
+        <div class="card">
+          <div style="font-size: 36px; margin-bottom: 12px;">📊</div>
+          <div style="font-size: 20px; font-weight: 700; color: #0F172A; margin-bottom: 6px;">Tax & Export Agri</div>
+          <div style="font-size: 13px; font-weight: 700; color: #2563EB; margin-bottom: 12px;">CA Firms & Agri-Exporters</div>
+          <p style="font-size: 15px; color: #475569; line-height: 1.6; margin-bottom: 18px;">CA firms drown in manual client document chasing for GST & audits. Agricultural exporters face strict European EUDR deforestation compliance bans without digital proof.</p>
+          <div style="font-size: 15px; font-weight: 700; color: #059669;">✓ CA App & Kisan EUDR Solves This</div>
+        </div>
+      </div>
+
+      <div class="card-highlight" style="display: flex; align-items: center; gap: 18px; padding: 22px 28px;">
+        <span style="font-size: 32px;">🎯</span>
+        <div>
+          <div style="font-size: 13px; font-weight: 800; color: #2563EB;">THE COMMERCIAL REALITY</div>
+          <p style="font-size: 16px; color: #1E293B; font-weight: 600;">These enterprise operators do not buy $15/month subscriptions on credit cards. They purchase turnkey, high-ticket systems (₹1.5L to ₹18L) with white-glove setup and local accountability.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: VENTURE STUDIO MODEL (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1400px; width: 100%;">
+      <div class="tag">Operating Architecture</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">Our Shared-Kernel Studio Model Eliminates 70% of Redundant Engineering Spend (Modeled on Atomic VC & Zoho)</h2>
+      <p class="subtitle" style="margin-bottom: 32px;">One central engineering brain powers multiple high-margin vertical monetization engines without separate overhead.</p>
+
+      <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px;">
+        <div class="card" style="display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <div style="font-size: 17px; font-weight: 700; color: #0F172A;">1. Shared Core Infrastructure</div>
+            <div style="font-size: 14px; color: #475569; margin-top: 4px;">Auth, Multi-tenant DB, WhatsApp APIs, Cloud Edge, and Billing engines are built once and deployed across all products. Zero redundant engineering spend.</div>
+          </div>
+          <hr style="border: 0; border-top: 1.5px solid #E2E8F0;" />
+          <div>
+            <div style="font-size: 17px; font-weight: 700; color: #0F172A;">2. High Gross Margins (88%+)</div>
+            <div style="font-size: 14px; color: #475569; margin-top: 4px;">Cloud compute scales on high concurrency with near-zero variable cost per deployment, generating compounding cash flows.</div>
+          </div>
+          <hr style="border: 0; border-top: 1.5px solid #E2E8F0;" />
+          <div>
+            <div style="font-size: 17px; font-weight: 700; color: #0F172A;">3. Enterprise Contract Sizes</div>
+            <div style="font-size: 14px; color: #475569; margin-top: 4px;">We bypass micro-SaaS friction. Contracts range from ₹1.5 Lakhs (single hub) to ₹18.5 Lakhs (enterprise white-label buyouts).</div>
+          </div>
+          <hr style="border: 0; border-top: 1.5px solid #E2E8F0;" />
+          <div>
+            <div style="font-size: 17px; font-weight: 700; color: #0F172A;">4. Compounding AMC Annuity</div>
+            <div style="font-size: 14px; color: #475569; margin-top: 4px;">Every deployment locks in a 10%–20% annual maintenance contract, creating predictable recurring base revenue.</div>
+          </div>
+        </div>
+
+        <div class="card-highlight" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 13px; font-weight: 800; color: #2563EB; margin-bottom: 14px;">PROVEN GLOBAL PLAYBOOK</div>
+            <div style="margin-bottom: 22px;">
+              <div style="font-size: 19px; font-weight: 800; color: #0F172A;">Atomic VC (San Francisco)</div>
+              <p style="font-size: 14px; color: #475569; margin-top: 4px;">Built Hims & Hers ($5B+ IPO), Bungalow, and OpenStore from one unified in-house foundry.</p>
+            </div>
+            <div style="margin-bottom: 22px;">
+              <div style="font-size: 19px; font-weight: 800; color: #0F172A;">Zoho Corporation (India)</div>
+              <p style="font-size: 14px; color: #475569; margin-top: 4px;">Bootstrapped 50+ business apps off a unified engineering foundation to achieve $1B+ profitable ARR.</p>
+            </div>
+          </div>
+          <div class="card-success" style="padding: 18px;">
+            <div style="font-size: 16px; font-weight: 800; color: #059669;">Pratwi Solutions Foundry</div>
+            <p style="font-size: 13px; color: #065F46; margin-top: 4px;">Deploying the exact same multi-engine model specifically targeting India's high-margin Tier-2 B2B economy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: PRODUCT PORTFOLIO (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1460px; width: 100%;">
+      <div class="tag">Studio Portfolio Strategy</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">Doctor Diary Spearheads Immediate Cash Inflow, While 4 Pipeline Engines Unlock Sequential Expansion</h2>
+      <p class="subtitle" style="margin-bottom: 32px;">Doctor Diary is the active commercial revenue spearhead; other engines unlock sequentially using organic cash flow.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px;">
+        <div class="card-highlight" style="padding: 22px 18px; border: 2.5px solid #2563EB;">
+          <div style="font-size: 32px; margin-bottom: 12px;">🏥</div>
+          <div style="font-size: 18px; font-weight: 800; color: #0F172A;">Doctor Diary</div>
+          <div style="font-size: 11px; font-weight: 800; color: #2563EB; margin-bottom: 12px;">COMMERCIAL SPEARHEAD</div>
+          <p style="font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 18px;">Patient EMR, dynamic slot booking, prescription vault, multi-clinic routing, ABDM compliant. Live paying client.</p>
+          <div style="border-top: 1.5px solid #BFDBFE; padding-top: 14px;">
+            <div style="font-size: 11px; font-weight: 700; color: #94A3B8;">TICKET SIZE</div>
+            <div style="font-size: 18px; font-weight: 800; color: #2563EB;">₹1.5L – ₹18.5L</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 22px 18px;">
+          <div style="font-size: 32px; margin-bottom: 12px;">🔧</div>
+          <div style="font-size: 18px; font-weight: 800; color: #0F172A;">Shyam Auto</div>
+          <div style="font-size: 11px; font-weight: 700; color: #059669; margin-bottom: 12px;">FOUNDRY PIPELINE</div>
+          <p style="font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 18px;">Job card workflow, digital bay tracking, live parts inventory, automated GST billing & customer CRM.</p>
+          <div style="border-top: 1.5px solid #E2E8F0; padding-top: 14px;">
+            <div style="font-size: 11px; font-weight: 700; color: #94A3B8;">TICKET SIZE</div>
+            <div style="font-size: 18px; font-weight: 800; color: #059669;">₹1.5L – ₹5.0L</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 22px 18px;">
+          <div style="font-size: 32px; margin-bottom: 12px;">📊</div>
+          <div style="font-size: 18px; font-weight: 800; color: #0F172A;">CA Enterprise</div>
+          <div style="font-size: 11px; font-weight: 700; color: #D97706; margin-bottom: 12px;">FOUNDRY PIPELINE</div>
+          <p style="font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 18px;">Encrypted document vault, automated GST/TDS notices, audit ledger parsing, multi-client portal.</p>
+          <div style="border-top: 1.5px solid #E2E8F0; padding-top: 14px;">
+            <div style="font-size: 11px; font-weight: 700; color: #94A3B8;">TICKET SIZE</div>
+            <div style="font-size: 18px; font-weight: 800; color: #D97706;">₹80K – ₹3.0L</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 22px 18px;">
+          <div style="font-size: 32px; margin-bottom: 12px;">🌾</div>
+          <div style="font-size: 18px; font-weight: 800; color: #0F172A;">Kisan & EUDR</div>
+          <div style="font-size: 11px; font-weight: 700; color: #7C3AED; margin-bottom: 12px;">FOUNDRY PIPELINE</div>
+          <p style="font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 18px;">EUDR deforestation geo-tagging, FPO supply chain tracking, farmer ledger & audit cert generator.</p>
+          <div style="border-top: 1.5px solid #E2E8F0; padding-top: 14px;">
+            <div style="font-size: 11px; font-weight: 700; color: #94A3B8;">TICKET SIZE</div>
+            <div style="font-size: 18px; font-weight: 800; color: #7C3AED;">₹2.5L – ₹10.0L</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 22px 18px;">
+          <div style="font-size: 32px; margin-bottom: 12px;">🎓</div>
+          <div style="font-size: 18px; font-weight: 800; color: #0F172A;">Skills Hub</div>
+          <div style="font-size: 11px; font-weight: 700; color: #0F172A; margin-bottom: 12px;">TALENT FEEDER</div>
+          <p style="font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 18px;">Live venture cohorts for entrepreneurs, B2B tech digital transformation agency, continuous talent feeder.</p>
+          <div style="border-top: 1.5px solid #E2E8F0; padding-top: 14px;">
+            <div style="font-size: 11px; font-weight: 700; color: #94A3B8;">TICKET SIZE</div>
+            <div style="font-size: 18px; font-weight: 800; color: #0F172A;">₹1.5L – ₹4.5L</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: MARKET SIZE & TAM (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1400px; width: 100%;">
+      <div class="tag">Total Addressable Market</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">Capturing Just 0.01% of Our ₹1,30,500 Crore TAM Delivers ₹13 Crore in High-Margin ARR</h2>
+      <p class="subtitle" style="margin-bottom: 32px;">Substantial venture upside achieved by dominating niche Tier-2 industrial and medical sectors.</p>
+
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px;">
+        <div class="card" style="display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 6px;">
+              <span>🏥 Clinical HealthTech (Clinics, EMR, ABDM)</span>
+              <span style="color: #2563EB;">₹63,000 Cr</span>
+            </div>
+            <div style="font-size: 13px; color: #64748B;">Growth Rate: 18% CAGR | 5L+ clinics needing mandatory compliance</div>
+          </div>
+          <hr style="border: 0; border-top: 1.5px solid #E2E8F0;" />
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 6px;">
+              <span>🔧 Automotive Dealership & Workshop OS</span>
+              <span style="color: #059669;">₹28,000 Cr</span>
+            </div>
+            <div style="font-size: 13px; color: #64748B;">Growth Rate: 22% CAGR | 2L+ independent workshops & multi-brand dealers</div>
+          </div>
+          <hr style="border: 0; border-top: 1.5px solid #E2E8F0;" />
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 6px;">
+              <span>📊 Tax, Audit & Accounting Automation</span>
+              <span style="color: #D97706;">₹19,000 Cr</span>
+            </div>
+            <div style="font-size: 13px; color: #64748B;">Growth Rate: 15% CAGR | 40,000+ CA firms & accounting clusters</div>
+          </div>
+          <hr style="border: 0; border-top: 1.5px solid #E2E8F0;" />
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 6px;">
+              <span>🌾 Agri Export Traceability & EUDR</span>
+              <span style="color: #7C3AED;">₹11,000 Cr</span>
+            </div>
+            <div style="font-size: 13px; color: #64748B;">Growth Rate: 25% CAGR | Strict EU deforestation mandate requiring geo-tagging</div>
+          </div>
+        </div>
+
+        <div class="card-highlight" style="display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 36px 30px;">
+          <div style="font-size: 13px; font-weight: 800; color: #2563EB; margin-bottom: 10px;">THE 36-MONTH REVENUE GOAL</div>
+          <div style="font-size: 52px; font-weight: 800; color: #0F172A; line-height: 1;">₹13 Cr ARR</div>
+          <div style="font-size: 16px; font-weight: 700; color: #059669; margin: 12px 0 18px;">Capturing just 0.01% of our ₹1.3L Cr TAM</div>
+          <p style="font-size: 14px; color: #475569; line-height: 1.6; text-align: left;">
+            Tier-1 venture startups ignore ground relationship selling. Pratwi dominates locally through high-trust, white-glove enterprise contracts and master territory franchises.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: 3-TIER COMMERCIAL SALES ARCHITECTURE (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1400px; width: 100%;">
+      <div class="tag">Go-To-Market Architecture</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">High-Ticket B2B Deal Architecture Replaces Micro-SaaS Pennies with ₹1.5L to ₹18.5L Upfront Contracts</h2>
+      <p class="subtitle" style="margin-bottom: 32px;">Structured enterprise licensing that closes high-ticket upfront cash with compounded recurring maintenance.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+        <div class="card" style="border-top: 5px solid #2563EB;">
+          <div style="font-size: 12px; font-weight: 800; color: #2563EB; margin-bottom: 6px;">TIER 1 DEAL</div>
+          <div style="font-size: 20px; font-weight: 800; color: #0F172A; margin-bottom: 8px;">Corporate White-Label Buyout</div>
+          <div style="font-size: 30px; font-weight: 800; color: #2563EB; margin-bottom: 14px;">₹10L – ₹18.5L</div>
+          <p style="font-size: 14px; color: #475569; line-height: 1.6; margin-bottom: 18px;">Hospital chains, pharma distribution groups, and regional automotive dealer syndicates. Full white-label deployment + onboarding + custom SLA.</p>
+          <div class="pill pill-blue">High Margin Upfront Cash</div>
+        </div>
+
+        <div class="card" style="border-top: 5px solid #059669;">
+          <div style="font-size: 12px; font-weight: 800; color: #059669; margin-bottom: 6px;">TIER 2 DEAL</div>
+          <div style="font-size: 20px; font-weight: 800; color: #0F172A; margin-bottom: 8px;">Territory Master Franchise</div>
+          <div style="font-size: 30px; font-weight: 800; color: #059669; margin-bottom: 14px;">₹2.5L – ₹5.0L</div>
+          <p style="font-size: 14px; color: #475569; line-height: 1.6; margin-bottom: 18px;">Territory licensing granted to business operators for exclusive city/district commercial rights. Franchisee leads sales; Pratwi manages cloud & updates.</p>
+          <div class="pill pill-green">Rapid Zero-Capex Expansion</div>
+        </div>
+
+        <div class="card" style="border-top: 5px solid #D97706;">
+          <div style="font-size: 12px; font-weight: 800; color: #D97706; margin-bottom: 6px;">TIER 3 DEAL</div>
+          <div style="font-size: 20px; font-weight: 800; color: #0F172A; margin-bottom: 8px;">Direct Institutional Setup</div>
+          <div style="font-size: 30px; font-weight: 800; color: #D97706; margin-bottom: 14px;">₹75K – ₹1.5L</div>
+          <p style="font-size: 14px; color: #475569; line-height: 1.6; margin-bottom: 18px;">Single multi-bay workshop, large polyclinic, CA firm cluster, or agricultural export processing unit. Turnkey system setup, training, and tablet integration.</p>
+          <div class="pill pill-amber">High Velocity Local Pipeline</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: COMMERCIAL CHANNEL SLA (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1400px; width: 100%;">
+      <div class="tag">Commercial Channel Model</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">A Performance-Driven Channel SLA Rewards Active Closures with 12%–15% Net Cash Commissions</h2>
+      <p class="subtitle" style="margin-bottom: 28px;">Clear, performance-driven commission structure governed by a standalone Channel Partner Agreement.</p>
+
+      <table class="ent-table" style="margin-bottom: 26px;">
+        <thead>
+          <tr>
+            <th>Product & Deal Type</th>
+            <th>Contract Value</th>
+            <th>Commission Tier</th>
+            <th>Cash Payout</th>
+            <th>Payment Condition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Doctor Diary: Enterprise Buyout</strong> (Hospital/Pharma Chain)</td>
+            <td>₹15,00,000</td>
+            <td><span class="pill pill-blue">12% Enterprise</span></td>
+            <td><strong style="color: #2563EB; font-size: 17px;">₹1,80,000</strong></td>
+            <td><span style="color: #059669; font-weight: 700;">Upon cleared funds</span></td>
+          </tr>
+          <tr>
+            <td><strong>Kisan & EUDR: Exporter Enterprise Compliance Suite</strong></td>
+            <td>₹10,00,000</td>
+            <td><span class="pill pill-blue">12% Enterprise</span></td>
+            <td><strong style="color: #2563EB; font-size: 17px;">₹1,20,000</strong></td>
+            <td><span style="color: #059669; font-weight: 700;">Upon cleared funds</span></td>
+          </tr>
+          <tr>
+            <td><strong>Shyam Automotive: Dealer Network Deployment</strong></td>
+            <td>₹5,00,000</td>
+            <td><span class="pill pill-green">15% Regional</span></td>
+            <td><strong style="color: #2563EB; font-size: 17px;">₹75,000</strong></td>
+            <td><span style="color: #059669; font-weight: 700;">Upon cleared funds</span></td>
+          </tr>
+          <tr>
+            <td><strong>Skills Hub: 30-Seat Entrepreneur Venture Cohort</strong></td>
+            <td>₹4,50,000</td>
+            <td><span class="pill pill-green">15% Regional</span></td>
+            <td><strong style="color: #2563EB; font-size: 17px;">₹67,500</strong></td>
+            <td><span style="color: #059669; font-weight: 700;">Upon cleared funds</span></td>
+          </tr>
+          <tr>
+            <td><strong>Territory Master Franchise License</strong> (Any Product)</td>
+            <td>₹3,50,000</td>
+            <td><span class="pill pill-green">15% Regional</span></td>
+            <td><strong style="color: #2563EB; font-size: 17px;">₹52,500</strong></td>
+            <td><span style="color: #059669; font-weight: 700;">Upon cleared funds</span></td>
+          </tr>
+          <tr>
+            <td><strong>CA Enterprise: Accounting Association / Firm Cluster</strong></td>
+            <td>₹3,00,000</td>
+            <td><span class="pill pill-green">15% Regional</span></td>
+            <td><strong style="color: #2563EB; font-size: 17px;">₹45,000</strong></td>
+            <td><span style="color: #059669; font-weight: 700;">Upon cleared funds</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card-highlight" style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 22px 28px;">
+        <div>
+          <div style="font-size: 14px; font-weight: 800; color: #2563EB;">1. NET COLLECTED REVENUE (NCR)</div>
+          <div style="font-size: 14px; color: #334155; margin-top: 4px;">Commissions are calculated strictly on cleared cash in company bank account (excl. GST and third-party fees).</div>
+        </div>
+        <div>
+          <div style="font-size: 14px; font-weight: 800; color: #059669;">2. DUAL-TRACK FIREWALL</div>
+          <div style="font-size: 14px; color: #334155; margin-top: 4px;">Shareholder equity rights are legally separate from commercial partner sales SLAs. Zero passive top-line royalties.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: COMPETITIVE MOAT (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1400px; width: 100%;">
+      <div class="tag">Competitive Moat</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">Incumbents are Trapped in Metro SaaS, Leaving Regional Enterprise Buyouts Entirely to Pratwi</h2>
+      <p class="subtitle" style="margin-bottom: 28px;">Incumbents are constrained by single-product focus, Tier-1 bias, or lack of on-ground deployment architecture.</p>
+
+      <table class="ent-table" style="margin-bottom: 28px;">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Model</th>
+            <th>Tier-2/3 Focus</th>
+            <th>Enterprise Ticket</th>
+            <th>Franchise Model</th>
+            <th>Cost Advantage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Practo</strong></td>
+            <td>Single Point HealthTech</td>
+            <td>❌ Metro Bias</td>
+            <td>Subscription Only</td>
+            <td>❌ No</td>
+            <td>❌ Expensive</td>
+          </tr>
+          <tr>
+            <td><strong>Zoho One</strong></td>
+            <td>Horizontal Mega-Suite</td>
+            <td>❌ IT/Export Bias</td>
+            <td>Seat-Based Sub</td>
+            <td>❌ No</td>
+            <td>⚠️ Moderate</td>
+          </tr>
+          <tr>
+            <td><strong>Vyapar</strong></td>
+            <td>Single Point Billing</td>
+            <td>✅ Yes</td>
+            <td>❌ Low (₹3k/yr)</td>
+            <td>❌ No</td>
+            <td>✅ High</td>
+          </tr>
+          <tr>
+            <td><strong>Local IT Dev Agencies</strong></td>
+            <td>Custom Services</td>
+            <td>✅ Yes</td>
+            <td>Project Based</td>
+            <td>❌ No</td>
+            <td>❌ Zero IP Reuse</td>
+          </tr>
+          <tr style="background: #ECFDF5;">
+            <td><strong style="color: #059669;">⚡ PRATWI SOLUTIONS</strong></td>
+            <td><strong style="color: #059669;">Vertical Venture Studio</strong></td>
+            <td><strong style="color: #059669;">✅ 100% Core Focus</strong></td>
+            <td><strong style="color: #059669;">✅ ₹1.5L – ₹18.5L</strong></td>
+            <td><strong style="color: #059669;">✅ Exclusive Rights</strong></td>
+            <td><strong style="color: #059669;">✅ 88%+ Margins</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card" style="background: #F8FAFC; padding: 22px 28px;">
+        <div style="font-size: 14px; font-weight: 800; color: #2563EB; margin-bottom: 6px;">THE PRATWI MOAT</div>
+        <p style="font-size: 14px; color: #334155; line-height: 1.6;">
+          <strong>1. Enterprise IP Ownership:</strong> We own 100% of proprietary source code across all 5 engines. 
+          <strong>2. Local Franchise Network:</strong> City master franchises create an impenetrable distribution network remote SaaS cannot touch. 
+          <strong>3. Zero Developer Waste:</strong> A single core engineering brain powers 5 distinct monetization pipelines.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: CAPITAL ROUND & VALUATION (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1400px; width: 100%;">
+      <div class="tag">Capital Round & Valuation</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">₹4 Lakhs for 5.0% Equity Backed by ₹55L–₹65L in Tangible Software Asset Replacement Value</h2>
+      <p class="subtitle" style="margin-bottom: 32px;">Clean, unburdened cap table backed by software asset replacement value and milestone deployment.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px;">
+        <div class="card-highlight" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 13px; font-weight: 800; color: #2563EB; margin-bottom: 14px;">ROUND SPECIFICATIONS</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div>
+                <div style="font-size: 12px; color: #64748B;">Pre-Money Valuation (IP Asset Base)</div>
+                <div style="font-size: 24px; font-weight: 800; color: #0F172A;">₹76,00,000</div>
+                <div style="font-size: 12px; color: #64748B;">3,500+ Full-Stack Engineering Hours</div>
+              </div>
+              <div>
+                <div style="font-size: 12px; color: #64748B;">Strategic Investment Size</div>
+                <div style="font-size: 24px; font-weight: 800; color: #059669;">+ ₹4,00,000</div>
+              </div>
+              <hr style="border: 0; border-top: 1.5px solid #BFDBFE;" />
+              <div>
+                <div style="font-size: 12px; color: #64748B;">Post-Money Studio Valuation</div>
+                <div style="font-size: 32px; font-weight: 800; color: #2563EB;">₹80,00,000</div>
+                <div style="font-size: 16px; font-weight: 800; color: #059669; margin-top: 4px;">= 5.00% Clean Equity Stake</div>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 16px; margin-top: 20px;">
+            <div style="flex: 1; background: #FFFFFF; border-radius: 12px; padding: 12px; text-align: center; border: 1.5px solid #BFDBFE;">
+              <div style="font-size: 20px; font-weight: 800; color: #0F172A;">95.0%</div>
+              <div style="font-size: 12px; color: #64748B;">Founder Control</div>
+            </div>
+            <div style="flex: 1; background: #FFFFFF; border-radius: 12px; padding: 12px; text-align: center; border: 1.5px solid #BFDBFE;">
+              <div style="font-size: 20px; font-weight: 800; color: #059669;">100%</div>
+              <div style="font-size: 12px; color: #64748B;">IP Protection</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 26px;">
+          <div style="font-size: 13px; font-weight: 800; color: #2563EB; margin-bottom: 14px;">HYPER-FOCUSED ₹4,00,000 CAPITAL ALLOCATION</div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; font-size: 15px;">
+              <span>• Enterprise Production & Cloud Hardening</span>
+              <strong>₹90,000</strong>
+            </div>
+            <div style="font-size: 12px; color: #64748B; margin-top: -6px; margin-bottom: 2px;">Supabase Pro, Vercel Pro, WhatsApp API buffer, ABDM compliance</div>
+            <div style="display: flex; justify-content: space-between; font-size: 15px;">
+              <span>• Field Pilot Deployments & Onboarding Hardware</span>
+              <strong>₹1,20,000</strong>
+            </div>
+            <div style="font-size: 12px; color: #64748B; margin-top: -6px; margin-bottom: 2px;">On-ground clinic onboarding lead (3-mo stipend) + 2 tablet POS kits</div>
+            <div style="display: flex; justify-content: space-between; font-size: 15px;">
+              <span>• Enterprise Sales Collateral & Legal SLAs</span>
+              <strong>₹70,000</strong>
+            </div>
+            <div style="font-size: 12px; color: #64748B; margin-top: -6px; margin-bottom: 2px;">Master service agreements, white-label contracts, trademark IP protection</div>
+            <div style="display: flex; justify-content: space-between; font-size: 15px;">
+              <span>• Direct GTM & Regional Executive Pipeline</span>
+              <strong>₹60,000</strong>
+            </div>
+            <div style="font-size: 12px; color: #64748B; margin-top: -6px; margin-bottom: 2px;">Travel and executive demos targeting hospital and polyclinic directors</div>
+            <div style="display: flex; justify-content: space-between; font-size: 15px;">
+              <span>• Working Capital & Contingency Reserve</span>
+              <strong>₹60,000</strong>
+            </div>
+            <hr style="border: 0; border-top: 1.5px solid #E2E8F0; margin: 4px 0;" />
+            <div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; color: #2563EB;">
+              <span>TOTAL CAPITAL DEPLOYED</span>
+              <span>₹4,00,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: DUAL-TRACK INVESTOR VALUE (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1400px; width: 100%;">
+      <div class="tag">Investor Value Creation</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">Dual-Track Returns: 5.0% Permanent Studio Equity (12.5x Target) + ₹3L+ Cash Commission Potential</h2>
+      <p class="subtitle" style="margin-bottom: 32px;">A mathematically disciplined structure balancing capital appreciation with tangible commercial rewards.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px;">
+        <div class="card-highlight" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 13px; font-weight: 800; color: #2563EB; margin-bottom: 6px;">TRACK A: CAPITAL APPRECIATION (EQUITY)</div>
+            <div style="font-size: 20px; font-weight: 800; color: #0F172A; margin-bottom: 16px;">5.0% Equity in Parent Studio</div>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div>
+                <div style="font-size: 12px; color: #64748B;">Current Seed Entry Round</div>
+                <div style="font-size: 16px; font-weight: 700; color: #0F172A;">₹80 Lakh Valuation ➔ 5.0% = ₹4,00,000</div>
+              </div>
+              <div>
+                <div style="font-size: 12px; color: #64748B;">Target Series Seed (18 Months)</div>
+                <div style="font-size: 16px; font-weight: 700; color: #2563EB;">₹10 Crore Valuation ➔ 5.0% = ₹50,00,000 (12.5x)</div>
+              </div>
+              <div>
+                <div style="font-size: 12px; color: #64748B;">Target Series A (36 Months)</div>
+                <div style="font-size: 16px; font-weight: 700; color: #059669;">₹35 Crore Valuation ➔ 5.0% = ₹1.75 Crore (43x)</div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size: 12px; color: #64748B; margin-top: 16px; border-top: 1.5px solid #BFDBFE; padding-top: 12px;">
+            Equity remains permanently on cap table.
+          </div>
+        </div>
+
+        <div class="card-success" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 13px; font-weight: 800; color: #059669; margin-bottom: 6px;">TRACK B: ACTIVE COMMERCIAL CASH FLOW</div>
+            <div style="font-size: 20px; font-weight: 800; color: #0F172A; margin-bottom: 16px;">Direct Performance Payback</div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                <span>• 1 Doctor Diary Hospital Buyout (₹15L @ 12%)</span>
+                <strong style="color: #059669;">₹1,80,000</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                <span>• 1 Shyam Auto Dealership Hub (₹5L @ 15%)</span>
+                <strong style="color: #059669;">₹75,000</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                <span>• 1 Territory Master Franchise (₹3.5L @ 15%)</span>
+                <strong style="color: #059669;">₹52,500</strong>
+              </div>
+              <hr style="border: 0; border-top: 1.5px solid #A7F3D0; margin: 4px 0;" />
+              <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; color: #0F172A;">
+                <span>Total Cash Realized on 3 Closures</span>
+                <span style="color: #059669;">₹3,07,500</span>
+              </div>
+            </div>
+          </div>
+          <p style="font-size: 13px; color: #065F46; line-height: 1.5; margin-top: 16px; border-top: 1.5px solid #A7F3D0; padding-top: 12px;">
+            Nearly 80% of initial capital recovered in cold cash via performance commissions, with zero cap-table erosion.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: 12-MONTH EXECUTION ROADMAP (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1400px; width: 100%;">
+      <div class="tag">Roadmap & Milestones</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">Disciplined 12-Month Execution Roadmap Maps Capital Directly to 3 Enterprise Closures & Territory Franchises</h2>
+      <p class="subtitle" style="margin-bottom: 32px;">Disciplined operational gates tied to software completion, enterprise deal signings, and franchise licensing.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;">
+        <div class="card" style="border-top: 5px solid #2563EB;">
+          <div style="font-size: 14px; font-weight: 800; color: #2563EB; margin-bottom: 6px;">Q1 (MONTHS 1–3)</div>
+          <div style="font-size: 18px; font-weight: 800; color: #0F172A; margin-bottom: 16px;">Hardening & Enterprise GTM</div>
+          <ul style="font-size: 14px; color: #475569; line-height: 1.8; padding-left: 18px;">
+            <li>Upgrade cloud (Supabase Pro, Vercel Pro)</li>
+            <li>Harden ABDM compliance data vault</li>
+            <li>Deploy 2 field hardware kits in clinics</li>
+            <li>File trademarks under Class 9 & 42</li>
+            <li>Close first 2 enterprise clinical pilots</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 5px solid #059669;">
+          <div style="font-size: 14px; font-weight: 800; color: #059669; margin-bottom: 6px;">Q2 (MONTHS 4–6)</div>
+          <div style="font-size: 18px; font-weight: 800; color: #0F172A; margin-bottom: 16px;">Enterprise Closures</div>
+          <ul style="font-size: 14px; color: #475569; line-height: 1.8; padding-left: 18px;">
+            <li>Sign 1st hospital white-label buyout (₹15L+)</li>
+            <li>Convert 3 polyclinics into annual upfront licenses</li>
+            <li>Deploy Shyam Auto in 3 pilot dealership hubs</li>
+            <li>Reinvest cash into Foundry Engine #2</li>
+            <li>Stabilize recurring cloud AMC contracts</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 5px solid #D97706;">
+          <div style="font-size: 14px; font-weight: 800; color: #D97706; margin-bottom: 6px;">Q3–Q4 (MONTHS 7–12)</div>
+          <div style="font-size: 18px; font-weight: 800; color: #0F172A; margin-bottom: 16px;">Franchise Syndication</div>
+          <ul style="font-size: 14px; color: #475569; line-height: 1.8; padding-left: 18px;">
+            <li>License 3 City Master Franchises (Indore, Bhopal, Ujjain)</li>
+            <li>Launch EUDR Agri-export compliance platform</li>
+            <li>Surpass ₹25 Lakhs cumulative turnover</li>
+            <li>Expand engineering team via Skills Hub talent</li>
+            <li>Position Pratwi for ₹10 Cr+ Series Seed</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: FOUNDER & GOVERNANCE (MINTO ACTION TITLE) -->
+  <div class="slide-page">
+    <div style="max-width: 1400px; width: 100%;">
+      <div class="tag">Executive Leadership & Governance</div>
+      <h2 class="action-title" style="margin-bottom: 10px;">Founder-Led Technical Architecture with 95% Majority Control and Institutional Governance</h2>
+      <p class="subtitle" style="margin-bottom: 32px;">Pratwi Solutions is engineered for capital efficiency, absolute founder control, and long-term equity growth.</p>
+
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px;">
+        <div class="card">
+          <div style="font-size: 13px; font-weight: 800; color: #2563EB; margin-bottom: 6px;">FOUNDER & MANAGING DIRECTOR</div>
+          <div style="font-size: 28px; font-weight: 800; color: #0F172A;">Chetan Pratap</div>
+          <div style="font-size: 14px; font-weight: 700; color: #64748B; margin-bottom: 18px;">MBA in Innovation & Entrepreneurship | Systems Architect</div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <div style="font-size: 15px; font-weight: 700; color: #0F172A;">✓ Venture Studio Architect</div>
+              <div style="font-size: 13px; color: #475569;">Spearheaded the software architecture of 5 production engines from ground zero with enterprise-grade modular design.</div>
+            </div>
+            <div>
+              <div style="font-size: 15px; font-weight: 700; color: #0F172A;">✓ B2B SaaS Commercialization</div>
+              <div style="font-size: 13px; color: #475569;">Engineered the high-ticket franchise and white-label business models to capture core Tier-2 economy revenue.</div>
+            </div>
+            <div>
+              <div style="font-size: 15px; font-weight: 700; color: #0F172A;">✓ Capital Discipline</div>
+              <div style="font-size: 13px; color: #475569;">Maintained exceptional capital efficiency, achieving working IP worth ₹80L+ without outside institutional dilution.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-highlight" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="font-size: 13px; font-weight: 800; color: #2563EB; margin-bottom: 14px;">INSTITUTIONAL GOVERNANCE</div>
+            <ul style="font-size: 14px; color: #334155; line-height: 1.8; padding-left: 18px;">
+              <li><strong>Voting Majority:</strong> 95.0% retained by Chetan Pratap for razor-sharp execution speed.</li>
+              <li><strong>IP Retention:</strong> 100% of code, trademarks, and architecture held under Pratwi Solutions.</li>
+              <li><strong>ROFR Protection:</strong> Right of First Refusal prevents unapproved equity transfer.</li>
+              <li><strong>Quarterly Reporting:</strong> Full financial ledger audits and pipeline updates provided to partners.</li>
+            </ul>
+          </div>
+          <div style="border-top: 1.5px solid #BFDBFE; padding-top: 16px; margin-top: 16px;">
+            <div style="font-size: 12px; font-weight: 700; color: #2563EB;">OFFICIAL COMMUNICATION:</div>
+            <div style="font-size: 15px; font-weight: 800; color: #0F172A;">chetanpratap1996@gmail.com</div>
+            <div style="font-size: 13px; color: #64748B;">Pratwi Solutions Parent Entity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

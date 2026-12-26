@@ -126,24 +126,24 @@ const JOURNEY_STAGES: JourneyStage[] = [
     metricLabel: "WhatsApp PDF Delivery Time",
     description: "A crisp, branded PDF prescription and bill arrive on the patient's WhatsApp before they leave your clinic, ensuring zero lost medical notes.",
     points: [
-      "High-resolution digital prescription with clinic letterhead & DMC registration",
-      "Automated GST invoice and digital payment receipt",
-      "One-click pharmacy re-order and lab test appointment links"
+      "Digital prescription PDF with clinic letterhead & doctor details",
+      "Clean visit receipt & printable record",
+      "Automated follow-up date saved to clinic recall queue"
     ]
   },
   {
     id: "review-recall",
     stepNumber: "06",
-    title: "Automated Review & Follow-up",
-    tagline: "5-Star Google Reviews • Chronic Patient Recall",
-    badge: "Reputation & Retention",
+    title: "Automated Follow-up Recall",
+    tagline: "Care Continuity • Repeat Visit Reminders",
+    badge: "NMC-Compliant Recall",
     metric: "+34%",
     metricLabel: "Repeat Consultation Increase",
-    description: "Automated follow-up reminders and review prompts bring chronic patients back on time and steadily build your 5-star Google reputation.",
+    description: "Automated follow-up reminders bring post-procedure and chronic patients back on time — zero spam, zero prohibited review solicitation.",
     points: [
-      "Automated WhatsApp review prompts sent 2 hours after visit",
-      "Chronic care recall engine for 30/60/90 day follow-up reviews",
-      "1-tap Google Maps review link boosting local practice ranking"
+      "Automated WhatsApp/SMS appointment & follow-up reminders",
+      "Chronic & post-procedure recall engine for 7/30/60/90 day visits",
+      "Direct clinic booking link — 100% owned by your practice"
     ]
   }
 ];
@@ -269,7 +269,7 @@ export function PatientJourneyTimeline({ className = "" }: PatientJourneyTimelin
             No More <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">&ldquo;Doctor, Mera Number Kab Aayega?&rdquo;</span>
           </h2>
           <p className="text-slate-300 text-base sm:text-lg font-medium leading-relaxed mt-4">
-            From initial WhatsApp booking to live queue tracking, paperless consultation, and automated 5-star follow-ups — every step runs smoothly on autopilot.
+            From initial WhatsApp booking to live queue tracking, paperless consultation, and compliant automated follow-ups — every step runs smoothly under your clinic brand.
           </p>
         </div>
 
@@ -822,16 +822,10 @@ export function PatientJourneyTimeline({ className = "" }: PatientJourneyTimelin
                         &ldquo;Hi Ananya! We hope you are feeling better. Dr. Arvind Sharma and the team at Aarogyam Clinic would love your feedback.&rdquo;
                       </p>
 
-                      {/* 5-Star Rating Card */}
-                      <div className="bg-[#111B21] border border-amber-500/30 rounded-xl p-3 text-center space-y-2">
-                        <span className="text-[11px] font-bold text-amber-300 block">Rate Your Experience</span>
-                        <div className="flex justify-center gap-2 text-amber-400">
-                          {[1, 2, 3, 4, 5].map((s) => (
-                            <Star key={s} className="w-5 h-5 fill-amber-400 cursor-pointer hover:scale-110 transition-transform" />
-                          ))}
-                        </div>
-                        <span className="text-[10px] text-slate-400 block">
-                          Tap to post verified 5★ review directly on Google Maps
+                      <div className="bg-[#111B21] border border-emerald-500/30 rounded-xl p-3 text-center space-y-1.5">
+                        <span className="text-[11px] font-bold text-emerald-300 block">Follow-Up Care Check-In</span>
+                        <span className="text-[10px] text-slate-300 block">
+                          Need to book your follow-up consultation? Tap your clinic&apos;s direct link below.
                         </span>
                       </div>
 

@@ -9,13 +9,13 @@ import { PremiumIcon } from "@/components/ui/premium-icon";
 import { toast } from "sonner";
 import Script from "next/script";
 
-import { PRICING_PLANS } from "@/lib/config/pricing";
+import { GST_RATE, PRICING_PLANS } from "@/lib/config/pricing";
 import { EnterpriseContactModal } from "./EnterpriseContactModal";
 import { trackBeginCheckout, trackPurchase } from "@/lib/gtag";
 
 const plans = Object.values(PRICING_PLANS);
 
-const PLAN_RANKS: Record<string, number> = { quarterly: 1, yearly: 2, enterprise: 3 };
+const PLAN_RANKS: Record<string, number> = { solo: 1, polyclinic: 2, enterprise: 3 };
 
 interface PricingCardsProps {
   activePlanId?: string;
@@ -188,9 +188,11 @@ export function PricingCards({ activePlanId, adminName }: PricingCardsProps) {
                   </span>
                 </div>
                 {!isEnterprise ? (
-                  <p className={`text-xs -mt-4 mb-6 ${plan.popular ? "text-slate-400" : "text-slate-400"}`}>incl. 18% GST (₹{Math.round(plan.basePrice / 1.18).toLocaleString()} base)</p>
+                  <p className={`text-xs -mt-4 mb-6 ${plan.popular ? "text-slate-300" : "text-slate-500"}`}>
+                    + 18% GST (₹{Math.round(plan.basePrice * (1 + GST_RATE)).toLocaleString()} total incl. GST)
+                  </p>
                 ) : (
-                  <p className="text-xs -mt-4 mb-6 text-teal-400 font-semibold">Custom SLAs & Setup</p>
+                  <p className="text-xs -mt-4 mb-6 text-teal-400 font-semibold">Custom from ₹1,50,000 setup + GST</p>
                 )}
 
                 <ul className="mb-8 space-y-3.5">
@@ -284,38 +286,48 @@ export function PricingCards({ activePlanId, adminName }: PricingCardsProps) {
               
               <div className="flex justify-between items-center text-sm text-slate-600">
                 <span>Base Price</span>
-                <span>₹{(checkoutPlan.basePrice / 1.18).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                <span>₹{checkoutPlan.basePrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               </div>
               <div className="flex justify-between items-center text-sm text-slate-600">
                 <span>GST (18%)</span>
-                <span>₹{(checkoutPlan.basePrice - (checkoutPlan.basePrice / 1.18)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                <span>₹{Math.round(checkoutPlan.basePrice * GST_RATE).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               </div>
               
               <div className="flex justify-between items-center pt-4 border-t border-slate-100">
                 <span className="font-bold text-slate-900">Total Amount</span>
                 <span className="font-bold text-xl text-slate-900">
-                  ₹{checkoutPlan.basePrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  ₹{Math.round(checkoutPlan.basePrice * (1 + GST_RATE)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
             </div>
           )}
 
-          <DialogFooter className="sm:justify-between gap-3 mt-4">
+          <DialogFooter className="flex-col sm:flex-col gap-2.5 mt-4">
+            <Button 
+              onClick={() => checkoutPlan && handleSubscribe(checkoutPlan.id)} 
+              disabled={loading !== null}
+              className="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-md rounded-xl border-none h-11"
+            >
+              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+              {loading ? "Processing..." : "Pay Online via Razorpay"}
+            </Button>
+            {checkoutPlan && (
+              <a
+                href={`https://wa.me/918077170715?text=${encodeURIComponent(`Hi Doctor Diary team, I want to pay for the ${checkoutPlan.name} plan (₹${Math.round(checkoutPlan.basePrice * (1 + GST_RATE)).toLocaleString()} incl. 18% GST) via UPI / NEFT with a GST invoice. Clinic Admin: ${adminName || "Clinic"}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-sm font-bold h-10 transition-colors"
+              >
+                Pay via UPI / NEFT / Request GST Invoice (0% Fee)
+              </a>
+            )}
             <Button 
               variant="outline" 
               onClick={() => setCheckoutPlan(null)}
               disabled={loading !== null}
-              className="w-full sm:w-auto rounded-xl"
+              className="w-full rounded-xl h-10"
             >
               Cancel
-            </Button>
-            <Button 
-              onClick={() => checkoutPlan && handleSubscribe(checkoutPlan.id)} 
-              disabled={loading !== null}
-              className="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white shadow-md rounded-xl border-none"
-            >
-              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              {loading ? "Processing..." : "Proceed to Pay"}
             </Button>
           </DialogFooter>
         </DialogContent>

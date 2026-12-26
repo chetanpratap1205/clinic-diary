@@ -52,7 +52,7 @@ export function DigitalFrontDesk() {
       items: [
         "Automatic follow-up scheduling",
         "WhatsApp care reminders",
-        "5-star Google review triggers",
+        "Compliant post-visit care check-ins",
         "Inactive patient reactivation",
         "Practice growth & analytics dashboard"
       ]

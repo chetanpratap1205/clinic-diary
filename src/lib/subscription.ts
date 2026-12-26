@@ -24,11 +24,12 @@ export const TRIAL_PATIENT_LIMIT = 10;
  * 3. Trial clinic with < 10 patients -> TRIAL ACTIVE (status: "trial_active", isPaid: false, patientLimit: 10)
  * 4. Trial clinic with >= 10 patients -> TRIAL EXPIRED / WRITE-LOCKED (status: "trial_expired", isPaid: false, preserves read access)
  */
-export async function getClinicAccessStatus(clinicId: string): Promise<ClinicAccessStatus> {
+export async function getClinicAccessStatus(clinicId: string, client: any = db): Promise<ClinicAccessStatus> {
   const now = new Date();
+  const dbClient = client || db;
 
   // 1. Fetch current patient count for this clinic
-  const patientCountResult = await db
+  const patientCountResult = await dbClient
     .select({ count: count() })
     .from(patients)
     .where(eq(patients.clinicId, clinicId));
@@ -36,7 +37,7 @@ export async function getClinicAccessStatus(clinicId: string): Promise<ClinicAcc
   const patientCount = Number(patientCountResult[0]?.count) || 0;
 
   // 2. Check for active paid subscription
-  const activeSubs = await db
+  const activeSubs = await dbClient
     .select()
     .from(subscriptions)
     .where(
@@ -65,7 +66,7 @@ export async function getClinicAccessStatus(clinicId: string): Promise<ClinicAcc
   }
 
   // 3. Verify clinic exists
-  const clinicRecords = await db
+  const clinicRecords = await dbClient
     .select({ createdAt: clinics.createdAt })
     .from(clinics)
     .where(eq(clinics.id, clinicId))
@@ -85,7 +86,7 @@ export async function getClinicAccessStatus(clinicId: string): Promise<ClinicAcc
   }
 
   // 4. Check if clinic is a Shadow Profile (unclaimed)
-  const adminRecords = await db
+  const adminRecords = await dbClient
     .select()
     .from(clinicAdmins)
     .where(eq(clinicAdmins.clinicId, clinicId))

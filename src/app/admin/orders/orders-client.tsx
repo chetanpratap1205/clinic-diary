@@ -104,7 +104,7 @@ export function OrdersClient({ orders, clinics = [], products = [] }: OrdersClie
   // Form state for Create Admin Order
   const [newOrderData, setNewOrderData] = useState({
     clinicId: "",
-    planOption: "free_trial", // free_trial, quarterly_2999, yearly_9999, custom
+    planOption: "polyclinic_75000", // solo_18000, polyclinic_75000, enterprise_150000, custom
     customAmount: 0,
     shippingAddress: "",
     courierName: "bluedart",
@@ -191,18 +191,18 @@ export function OrdersClient({ orders, clinics = [], products = [] }: OrdersClie
     let paymentStatus = "paid";
     let planType = newOrderData.planOption;
 
-    if (newOrderData.planOption === "free_trial") {
-      finalAmount = 0;
-      paymentStatus = "free_trial";
-      planType = "free_trial";
-    } else if (newOrderData.planOption === "quarterly_2999") {
-      finalAmount = 2999;
+    if (newOrderData.planOption === "solo_18000") {
+      finalAmount = 18000;
       paymentStatus = "paid";
-      planType = "quarterly_2999";
-    } else if (newOrderData.planOption === "yearly_9999") {
-      finalAmount = 9999;
+      planType = "solo_18000";
+    } else if (newOrderData.planOption === "polyclinic_75000") {
+      finalAmount = 75000;
       paymentStatus = "paid";
-      planType = "yearly_9999";
+      planType = "polyclinic_75000";
+    } else if (newOrderData.planOption === "enterprise_150000") {
+      finalAmount = 150000;
+      paymentStatus = "paid";
+      planType = "enterprise_150000";
     } else {
       finalAmount = newOrderData.customAmount || 0;
       paymentStatus = finalAmount === 0 ? "free_trial" : "paid";
@@ -265,23 +265,34 @@ export function OrdersClient({ orders, clinics = [], products = [] }: OrdersClie
       );
     }
 
-    if (amount === 2999 || planType === "quarterly_2999") {
+    if (amount === 18000 || planType === "solo_18000") {
       return (
         <div>
-          <span className="font-extrabold text-slate-900 text-sm">₹1,499</span>
+          <span className="font-extrabold text-slate-900 text-sm">₹18,000 + GST</span>
           <span className="text-[10px] font-semibold bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded border border-blue-200 block w-fit mt-0.5">
-            Quarterly Subscription
+            Solo Clinic (Annual)
           </span>
         </div>
       );
     }
 
-    if (amount === 9999 || planType === "yearly_9999") {
+    if (amount === 75000 || planType === "polyclinic_75000") {
       return (
         <div>
-          <span className="font-extrabold text-slate-900 text-sm">₹4,999</span>
+          <span className="font-extrabold text-slate-900 text-sm">₹75,000 + GST</span>
+          <span className="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200 block w-fit mt-0.5">
+            Branded Polyclinic (Yr 1 Founding)
+          </span>
+        </div>
+      );
+    }
+
+    if (amount === 150000 || planType === "enterprise_150000") {
+      return (
+        <div>
+          <span className="font-extrabold text-slate-900 text-sm">₹1,50,000 + GST</span>
           <span className="text-[10px] font-semibold bg-purple-50 text-purple-700 px-1.5 py-0.5 rounded border border-purple-200 block w-fit mt-0.5">
-            Annual Plan (Best Value)
+            Healthcare Chain Setup
           </span>
         </div>
       );
@@ -557,10 +568,10 @@ export function OrdersClient({ orders, clinics = [], products = [] }: OrdersClie
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="free_trial">🎁 10-Patient Free Trial (₹0 Complimentary)</SelectItem>
-                  <SelectItem value="quarterly_2999">💳 Quarterly Subscription (₹1,499 / month)</SelectItem>
-                  <SelectItem value="yearly_9999">👑 Annual Subscription (₹4,999 / year)</SelectItem>
-                  <SelectItem value="custom">💵 Custom Amount</SelectItem>
+                  <SelectItem value="solo_18000">Solo Clinic (₹18,000/yr + GST)</SelectItem>
+                  <SelectItem value="polyclinic_75000">Branded Polyclinic (₹75,000 Yr 1 Founding + GST)</SelectItem>
+                  <SelectItem value="enterprise_150000">Healthcare Chain (₹1,50,000 Setup + GST)</SelectItem>
+                  <SelectItem value="custom">Custom Amount</SelectItem>
                 </SelectContent>
               </Select>
             </div>

@@ -19,7 +19,7 @@ export function LeadFomoBanner({ clinicName, doctorName, slug }: { clinicName: s
     await expressLeadInterest(slug);
     
     // Redirect instantly to WhatsApp (Founder's specific number)
-    const waUrl = "https://wa.me/918077170715?text=" + encodeURIComponent(`Hi Doctor Diary, I am ${doctorName}. I want to claim the free QR Kit and booking page for ${clinicName}. Let's talk.`);
+    const waUrl = "https://wa.me/918077170715?text=" + encodeURIComponent(`Hi Doctor Diary, I am ${doctorName}. I saw the live preview for ${clinicName} and would like to book the 10-minute setup walkthrough.`);
     window.location.href = waUrl;
   };
 
@@ -42,7 +42,7 @@ export function LeadFomoBanner({ clinicName, doctorName, slug }: { clinicName: s
             </div>
 
             <h3 className="text-3xl sm:text-4xl font-black text-white leading-tight tracking-tight drop-shadow-sm">
-              Claim this booking page &<br className="hidden lg:block" /> your free Smart QR Kit.
+              Launch {clinicName}&apos;s own<br className="hidden lg:block" /> branded booking app.
             </h3>
 
             <div className="mt-6 space-y-4 max-w-xl mx-auto md:mx-0 text-left">
@@ -52,7 +52,7 @@ export function LeadFomoBanner({ clinicName, doctorName, slug }: { clinicName: s
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 bg-teal-800/50 p-2 rounded-xl border border-teal-700/50 shrink-0"><QrCode className="w-4 h-4 text-emerald-400" /></div>
-                <p className="text-teal-50 text-sm leading-relaxed font-medium"><strong className="text-white">Free QR Standees:</strong> Display inside and outside your clinic. Walk-in and online patients book 24x7 based strictly on your timings.</p>
+                <p className="text-teal-50 text-sm leading-relaxed font-medium"><strong className="text-white">QR Check-in &amp; Live TV Queue:</strong> Reception standee &amp; waiting room token screen so walk-in and online patients move smoothly without desk chaos.</p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 bg-teal-800/50 p-2 rounded-xl border border-teal-700/50 shrink-0"><Settings className="w-4 h-4 text-emerald-400" /></div>

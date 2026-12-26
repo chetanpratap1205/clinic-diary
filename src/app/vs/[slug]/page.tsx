@@ -74,18 +74,12 @@ function buildJsonLd(data: typeof COMPARISONS[0]) {
       operatingSystem: "Web, iOS, Android",
       offers: {
         "@type": "Offer",
-        price: "1999",
+        price: "18000",
         priceCurrency: "INR",
-        description: "Quarterly flat subscription with 0% commission on patient bookings.",
+        description: "Solo Clinic from ₹18,000/yr + GST. Branded Polyclinic setups from ₹75,000 Year 1 + GST. 0% commission.",
       },
       description: data.metaDescription,
       url: "https://doctor.naturexpress.in",
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "512",
-        bestRating: "5",
-      },
     },
     {
       "@context": "https://schema.org",

@@ -25,8 +25,11 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 const PRICING = {
-  quarterly: 2999, // Base price in INR per quarter (approx 500/mo)
-  yearly: 9999,    // Base price in INR per year (approx 416/mo)
+  solo: 18000,
+  polyclinic: 75000,
+  enterprise: 150000,
+  quarterly: 2999, // Legacy plan for historical MRR calculation
+  yearly: 9999,    // Legacy plan for historical MRR calculation
 };
 
 export default async function FinanceDashboardPage() {
@@ -43,7 +46,16 @@ export default async function FinanceDashboardPage() {
 
   activeSubs.forEach((sub) => {
     const count = Number(sub.count);
-    if (sub.planId === "quarterly") {
+    if (sub.planId === "solo") {
+      mrrPaise += Math.round((PRICING.solo * 100) / 12) * count;
+      yearlyCount += count;
+    } else if (sub.planId === "polyclinic") {
+      mrrPaise += Math.round((PRICING.polyclinic * 100) / 12) * count;
+      yearlyCount += count;
+    } else if (sub.planId === "enterprise") {
+      mrrPaise += Math.round((PRICING.enterprise * 100) / 12) * count;
+      yearlyCount += count;
+    } else if (sub.planId === "quarterly") {
       mrrPaise += Math.round((PRICING.quarterly * 100) / 3) * count;
       quarterlyCount += count;
     } else if (sub.planId === "yearly") {

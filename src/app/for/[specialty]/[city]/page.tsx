@@ -102,18 +102,12 @@ function buildJsonLd(
       operatingSystem: "Web, iOS, Android",
       offers: {
         "@type": "Offer",
-        price: "0",
+        price: "18000",
         priceCurrency: "INR",
-        description: "Free to set up. Paid plans from ₹1,999/quarter.",
+        description: "Solo Clinic from ₹18,000/yr + GST. Branded Polyclinic Year 1 setups from ₹75,000 + GST. 0% commission.",
       },
-      description: `Clinic management software for ${specialty.shortLabel}s in ${city.label}. WhatsApp booking, digital queue, automated reminders, digital prescriptions, 0% commission.`,
+      description: `Clinic management software for ${specialty.shortLabel}s in ${city.label}. Branded booking portal, live TV token queue, QR check-in, digital Rx PDFs & compliant follow-up recall. 0% commission.`,
       url: "https://doctor.naturexpress.in",
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "512",
-        bestRating: "5",
-      },
     },
     {
       "@context": "https://schema.org",

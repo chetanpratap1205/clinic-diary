@@ -123,7 +123,7 @@ export default function HomePage() {
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Give it the technology it deserves.</span>
               </h2>
               <p className="text-slate-300 text-lg mb-8 font-medium max-w-md">
-                Get started today in under 5 minutes. Secure your founding pricing and area exclusivity.
+                Book a 10-minute live clinic demo on your phone. Launch your branded booking portal, QR check-in &amp; live TV token queue with 0% commission.
               </p>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-4">
                 <Link href="/signup">

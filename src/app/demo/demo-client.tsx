@@ -37,7 +37,7 @@ const CHAPTERS = [
   { time: 0, timestampText: "0:00", label: "🔥 No-Show Shield" },
   { time: 25, timestampText: "0:25", label: "⚡ WhatsApp Booking" },
   { time: 55, timestampText: "0:55", label: "🤖 10-Sec AI Rx" },
-  { time: 85, timestampText: "1:25", label: "⭐ Google Reviews" },
+  { time: 85, timestampText: "1:25", label: "🔁 Follow-Up Recall" },
   { time: 110, timestampText: "1:50", label: "🚀 Smart Growth" },
 ];
 
@@ -71,14 +71,14 @@ const COMPARISONS = [
     newWay: "10-second voice & tap Rx on smartphone, iPad, or any laptop browser",
   },
   {
-    painPoint: "Google Clinic Reputation",
-    oldWay: "Satisfied patients leave without reviewing; negative reviews hurt clinic ranking",
-    newWay: "Automated post-visit WhatsApp review requests magnetizing 5-star Google ratings",
+    painPoint: "Patient Follow-Up Retention",
+    oldWay: "Post-procedure & chronic patients forget follow-up dates; manual calling falls behind",
+    newWay: "Compliant automated appointment & follow-up reminders bring patients back on schedule",
   },
   {
-    painPoint: "Local Clinic Growth",
-    oldWay: "Relying purely on word-of-mouth or expensive agency ads",
-    newWay: "Organic growth engine — turn every happy consultation into local 5-star search dominance",
+    painPoint: "Owned Clinic Brand",
+    oldWay: "Paying marketplace commissions or losing repeat patients to aggregator listings",
+    newWay: "Your own branded booking portal & installable PWA with 0% commission",
   },
 ];
 
@@ -97,8 +97,8 @@ const FAQS = [
     a: "Under 5 minutes with zero software installation. Doctor Diary runs instantly on your existing mobile phone, tablet, or PC.",
   },
   {
-    q: "How does Doctor Diary help my clinic grow organically?",
-    a: "Doctor Diary automatically sends polite post-consultation WhatsApp messages to your satisfied patients, prompting them to leave 5-star Google reviews. This boosts your local search ranking and brings in a steady stream of new patients.",
+    q: "How does Doctor Diary help my clinic retain patients compliantly?",
+    a: "Doctor Diary keeps every booking under your own clinic brand (0% marketplace commission), speeds up OPD flow with live TV token queue & QR check-in, and sends compliant appointment and follow-up recall reminders so repeat patients return on time.",
   },
 ];
 
@@ -253,7 +253,7 @@ export function DemoPageClient() {
           </h1>
           
           <p className="text-slate-600 text-sm sm:text-lg mt-3 max-w-3xl mx-auto font-medium leading-relaxed">
-            Press play below to watch the 2-minute walkthrough. Scroll down to see how WhatsApp scheduling, voice Rx & Google reviews work for your specialty!
+            Press play below to watch the 2-minute walkthrough. Scroll down to see how branded booking, live TV queue, Rx PDF &amp; follow-up recall work for your specialty!
           </p>
         </div>
 
@@ -498,7 +498,7 @@ export function DemoPageClient() {
           </h2>
 
           <p className="text-slate-300 text-xs sm:text-base max-w-xl mx-auto mb-6 leading-relaxed">
-            Eliminate patient no-shows, write prescriptions 5x faster, and build 5-star Google ratings on autopilot.
+            Eliminate patient no-shows, run a calm live TV queue, and keep every repeat patient on your own clinic brand.
           </p>
 
           <div className="flex items-center justify-center max-w-xs mx-auto">
@@ -516,7 +516,7 @@ export function DemoPageClient() {
             <span>•</span>
             <span>✓ No App Download</span>
             <span>•</span>
-            <span>✓ ABDM & 256-Bit Encrypted</span>
+            <span>✓ 256-Bit Encrypted &amp; 0% Commission</span>
           </div>
         </div>
 
@@ -537,7 +537,7 @@ export function DemoPageClient() {
 
       {/* Clean Footer */}
       <footer className="w-full border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 bg-white">
-        © {new Date().getFullYear()} Doctor Diary by NatureXpress. All rights reserved. ABDM & 256-bit Security Compliant.
+        © {new Date().getFullYear()} Doctor Diary by NatureXpress. All rights reserved. 256-bit TLS Encrypted.
       </footer>
     </div>
   );

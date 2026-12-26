@@ -32,17 +32,17 @@ export function RecordOfflinePaymentModal({ clinics }: RecordOfflinePaymentModal
   const [loading, setLoading] = useState(false);
 
   const [selectedClinicId, setSelectedClinicId] = useState("");
-  const [planId, setPlanId] = useState("quarterly");
-  const [amountRupees, setAmountRupees] = useState("2999");
+  const [planId, setPlanId] = useState("polyclinic");
+  const [amountRupees, setAmountRupees] = useState("75000");
   const [paymentMethod, setPaymentMethod] = useState("bank_transfer");
   const [referenceNumber, setReferenceNumber] = useState("");
   const [notes, setNotes] = useState("");
 
   const handlePlanChange = (selectedPlan: string) => {
     setPlanId(selectedPlan);
-    if (selectedPlan === "quarterly") setAmountRupees("2999");
-    else if (selectedPlan === "yearly") setAmountRupees("9999");
-    else if (selectedPlan === "monthly") setAmountRupees("499");
+    if (selectedPlan === "solo") setAmountRupees("18000");
+    else if (selectedPlan === "polyclinic") setAmountRupees("75000");
+    else if (selectedPlan === "enterprise") setAmountRupees("150000");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -60,13 +60,13 @@ export function RecordOfflinePaymentModal({ clinics }: RecordOfflinePaymentModal
 
     try {
       const planName =
-        planId === "quarterly"
-          ? "3 Months"
-          : planId === "yearly"
-          ? "12 Months"
-          : planId === "monthly"
-          ? "1 Month"
-          : "3 Months (Custom)";
+        planId === "solo"
+          ? "Solo Clinic (12 Months)"
+          : planId === "polyclinic"
+          ? "Branded Polyclinic (Year 1)"
+          : planId === "enterprise"
+          ? "Healthcare Chain (Custom)"
+          : "Custom Setup";
 
       const res = await recordOfflinePaymentAction({
         clinicId: selectedClinicId,
@@ -144,10 +144,10 @@ export function RecordOfflinePaymentModal({ clinics }: RecordOfflinePaymentModal
                   onChange={(e) => handlePlanChange(e.target.value)}
                   className="w-full h-9 bg-white border border-slate-200 text-slate-900 text-xs px-3 rounded-lg focus:outline-none focus:border-teal-500"
                 >
-                  <option value="quarterly">Quarterly (₹2,999)</option>
-                  <option value="yearly">Annual (₹9,999)</option>
-                  <option value="monthly">Monthly (₹999)</option>
-                  <option value="custom">Custom Plan (e.g. ₹1,299)</option>
+                  <option value="solo">Solo Clinic (₹18,000/yr + GST)</option>
+                  <option value="polyclinic">Branded Polyclinic (₹75,000 Yr 1 Founding)</option>
+                  <option value="enterprise">Healthcare Chain (from ₹1,50,000)</option>
+                  <option value="custom">Custom Setup</option>
                 </select>
               </div>
 
@@ -158,7 +158,7 @@ export function RecordOfflinePaymentModal({ clinics }: RecordOfflinePaymentModal
                   value={amountRupees}
                   onChange={(e) => setAmountRupees(e.target.value)}
                   required
-                  placeholder="2999"
+                  placeholder="75000"
                   className="h-9 text-xs font-bold"
                 />
               </div>

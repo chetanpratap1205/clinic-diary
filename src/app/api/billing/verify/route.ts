@@ -6,10 +6,7 @@ import { subscriptions, paymentLogs, clinics, growthPartners, commissionPayouts,
 import { eq, and, sql } from "drizzle-orm";
 
 
-const PLANS = {
-  quarterly: { amount: Math.round(2999 * 100), name: "Quarterly" },
-  yearly: { amount: Math.round(9999 * 100), name: "Annual" },
-};
+import { CHECKOUT_PLANS, type CheckoutPlanId } from "@/lib/config/pricing";
 
 const verifyRazorpaySignature = (
   orderId: string,
@@ -68,7 +65,12 @@ export async function POST(req: NextRequest) {
     const activeSub = existingSubs[0];
     const now = new Date();
     
-    const planDetails = PLANS[planId as keyof typeof PLANS];
+    if (!(planId in CHECKOUT_PLANS)) {
+      return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
+    }
+
+    const planDetails = CHECKOUT_PLANS[planId as CheckoutPlanId];
+    const planAmountPaise = planDetails.amountPaise;
 
     // Subscription Period Calculation:
     // If clinic has an active paid subscription that hasn't expired yet, stack new duration at the end
@@ -78,12 +80,7 @@ export async function POST(req: NextRequest) {
     }
     
     const currentPeriodEnd = new Date(currentPeriodStart);
-    
-    if (planId === "quarterly") {
-      currentPeriodEnd.setMonth(currentPeriodEnd.getMonth() + 3);
-    } else if (planId === "yearly") {
-      currentPeriodEnd.setFullYear(currentPeriodEnd.getFullYear() + 1);
-    }
+    currentPeriodEnd.setMonth(currentPeriodEnd.getMonth() + planDetails.durationMonths);
 
     // Wrap operations in a single database transaction to guarantee 100% data consistency
     await db.transaction(async (tx) => {
@@ -129,8 +126,8 @@ export async function POST(req: NextRequest) {
         razorpayOrderId: razorpay_order_id,
         razorpayPaymentId: razorpay_payment_id,
         planId,
-        planName: planDetails?.name || "Unknown Plan",
-        amountPaise: planDetails?.amount || 0,
+        planName: planDetails.name,
+        amountPaise: planAmountPaise,
         status: "paid",
       }).returning();
 
@@ -169,7 +166,7 @@ export async function POST(req: NextRequest) {
           const pct = isFirstSale ? partner.firstSalePct : partner.renewalPct;
           
           if (pct !== null && pct > 0) {
-            const commissionPaise = Math.round((planDetails.amount * pct) / 100);
+            const commissionPaise = Math.round((planAmountPaise * pct) / 100);
 
             // Find matching lead to attach payout to
             const [lead] = await tx
@@ -187,7 +184,7 @@ export async function POST(req: NextRequest) {
             if (isFirstSale && lead) {
               await tx
                 .update(doctorLeads)
-                .set({ conversionAmount: planDetails.amount })
+                .set({ conversionAmount: planAmountPaise })
                 .where(eq(doctorLeads.id, lead.id));
             }
 
@@ -197,7 +194,7 @@ export async function POST(req: NextRequest) {
               leadId: lead?.id || null,
               paymentLogId: insertedPayment.id,
               type: isFirstSale ? "first_sale" : "renewal",
-              basePaise: planDetails.amount,
+              basePaise: planAmountPaise,
               pct,
               commissionPaise,
               status: "pending",

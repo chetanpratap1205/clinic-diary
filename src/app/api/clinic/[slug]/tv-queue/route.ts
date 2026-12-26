@@ -32,7 +32,10 @@ export async function GET(
       )
       .orderBy(appointments.appointmentTime);
 
-    return NextResponse.json({ appointments: todayAppts });
+    return NextResponse.json(
+      { appointments: todayAppts },
+      { headers: { "Cache-Control": "no-store, max-age=0" } }
+    );
   } catch (error) {
     console.error("Error fetching TV queue:", error);
     return NextResponse.json(

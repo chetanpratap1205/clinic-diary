@@ -127,7 +127,7 @@ export function TheMirror({ className = "" }: TheMirrorProps) {
       icon: <Smile className="w-4 h-4 text-teal-700" />,
       title: "Hospitality-First Staff",
       description: "Receptionist welcomes patients with clinical hospitality rather than fielding ringtones.",
-      badge: "5-Star Experience",
+      badge: "Calm Clinic Experience",
       badgeColor: "bg-teal-100 text-teal-800 border-teal-200"
     },
     {

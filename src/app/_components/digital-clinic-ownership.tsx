@@ -34,7 +34,7 @@ export function DigitalClinicOwnership({ className = "" }: DigitalClinicOwnershi
 
   const handleCopy = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText("https://clinic.doctordiary.in/dr-sharma");
+      navigator.clipboard.writeText("https://doctor.naturexpress.in/clinic/dr-sharma");
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -188,7 +188,7 @@ export function DigitalClinicOwnership({ className = "" }: DigitalClinicOwnershi
                     <div className="flex items-center gap-1.5 truncate">
                       <Lock className="w-3.5 h-3.5 text-[#00B7A8] shrink-0" />
                       <span className="text-slate-400 font-mono text-[11px] hidden sm:inline">https://</span>
-                      <span className="text-[#0B132B] font-bold font-mono text-[11px] truncate">clinic.doctordiary.in/dr-sharma</span>
+                      <span className="text-[#0B132B] font-bold font-mono text-[11px] truncate">doctor.naturexpress.in/clinic/dr-sharma</span>
                     </div>
                     <button
                       onClick={handleCopy}
@@ -348,7 +348,7 @@ export function DigitalClinicOwnership({ className = "" }: DigitalClinicOwnershi
                   <p className="font-bold text-emerald-950 mb-1">Appointment Confirmed! ✓✓</p>
                   <p>Token <strong className="text-[#0B132B]">#19</strong> reserved for Rahul V. at 5:30 PM.</p>
                   <div className="mt-1.5 text-[10px] text-[#00B7A8] font-bold flex items-center gap-1">
-                    <span>Live Tracker: clinic.doctordiary.in/track</span>
+                    <span>Live Tracker: doctor.naturexpress.in/clinic/dr-sharma/track</span>
                   </div>
                 </div>
               </motion.div>

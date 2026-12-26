@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<style>
+  body {
+    margin: 0;
+    width: 1440px;
+    height: 960px;
+    background: radial-gradient(circle at 50% 30%, #172554 0%, #0B1120 70%, #030712 100%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+  }
+  .kernel-core {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.25) 0%, rgba(16, 185, 129, 0.15) 100%);
+    border: 2px solid rgba(56, 189, 248, 0.5);
+    box-shadow: 0 0 50px rgba(14, 165, 233, 0.2);
+    border-radius: 24px;
+    padding: 32px 48px;
+    text-align: center;
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+  .core-tag {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #38BDF8;
+    text-transform: uppercase;
+  }
+  .core-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 8px 0 12px 0;
+    letter-spacing: -0.5px;
+  }
+  .core-desc {
+    font-size: 15px;
+    color: #94A3B8;
+    line-height: 1.5;
+  }
+  .chips-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .chip {
+    background: #0F172A;
+    border: 1px solid #334155;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #E2E8F0;
+  }
+  .orbit-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    width: 100%;
+    max-width: 1320px;
+  }
+  .venture-pill {
+    background: #0F172A;
+    border: 1px solid #1E293B;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+  }
+  .v-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 6px;
+    align-self: flex-start;
+    text-transform: uppercase;
+  }
+  .v-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 4px;
+  }
+  .v-domain {
+    font-size: 12px;
+    font-weight: 600;
+    color: #38BDF8;
+  }
+  .v-desc {
+    font-size: 12px;
+    color: #94A3B8;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+  <div class="kernel-core">
+    <div class="core-tag">PRATWI VENTURE KERNEL</div>
+    <div class="core-title">Unified Operating Foundation</div>
+    <div class="core-desc">Multi-tenant Cloud Architecture · WhatsApp Integration Engine · Encrypted Compliance Vaults · B2B Billing Subscriptions</div>
+    <div class="chips-row">
+      <div class="chip">✓ 70% Reused Code</div>
+      <div class="chip">✓ Zero Metro Bloat</div>
+      <div class="chip">✓ 100% Retained IP</div>
+    </div>
+  </div>
+
+  <div class="orbit-grid">
+    <div class="venture-pill" style="border-top: 4px solid #10B981;">
+      <div class="v-badge" style="background: rgba(16, 185, 129, 0.2); color: #34D399;">LIVE · PAYING</div>
+      <div class="v-title">Doctor Diary</div>
+      <div class="v-domain">doctor.naturexpress.in</div>
+      <div class="v-desc">Clinic growth, live token queues & patient follow-ups.</div>
+    </div>
+
+    <div class="venture-pill" style="border-top: 4px solid #38BDF8;">
+      <div class="v-badge" style="background: rgba(56, 189, 248, 0.2); color: #38BDF8;">LIVE BETA</div>
+      <div class="v-title">CA Practice</div>
+      <div class="v-domain">ca.naturexpress.in</div>
+      <div class="v-desc">Client document vault, tax notices & audit coordination.</div>
+    </div>
+
+    <div class="venture-pill" style="border-top: 4px solid #F59E0B;">
+      <div class="v-badge" style="background: rgba(245, 158, 11, 0.2); color: #FBBF24;">PROTOTYPE</div>
+      <div class="v-title">Shyam Auto</div>
+      <div class="v-domain">auto.naturexpress.in</div>
+      <div class="v-desc">Vehicle-centric bay tracking, parts QR audit & WhatsApp CRM.</div>
+    </div>
+
+    <div class="venture-pill" style="border-top: 4px solid #38BDF8;">
+      <div class="v-badge" style="background: rgba(56, 189, 248, 0.2); color: #38BDF8;">LIVE BETA</div>
+      <div class="v-title">EUDR Proof</div>
+      <div class="v-domain">eudr.naturexpress.in</div>
+      <div class="v-desc">Geospatial plot traceability & deforestation compliance.</div>
+    </div>
+
+    <div class="venture-pill" style="border-top: 4px solid #10B981;">
+      <div class="v-badge" style="background: rgba(16, 185, 129, 0.2); color: #34D399;">LIVE BETA</div>
+      <div class="v-title">Kisan Platform</div>
+      <div class="v-domain">kisan.naturexpress.in</div>
+      <div class="v-desc">Field crop advisory, mandi intelligence & farm logging.</div>
+    </div>
+  </div>
+</body>
+</html>
+  

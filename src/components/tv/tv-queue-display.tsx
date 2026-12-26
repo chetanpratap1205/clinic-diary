@@ -10,9 +10,10 @@ import { soundEngine } from "@/lib/sound";
 interface TVQueueDisplayProps {
   clinic: Clinic;
   initialAppts: Appointment[];
+  isPreview?: boolean;
 }
 
-export function TVQueueDisplay({ clinic, initialAppts }: TVQueueDisplayProps) {
+export function TVQueueDisplay({ clinic, initialAppts, isPreview = false }: TVQueueDisplayProps) {
   const [appts, setAppts] = useState<Appointment[]>(initialAppts);
   const [currentTime, setCurrentTime] = useState<string>("");
   const [isMuted, setIsMuted] = useState<boolean>(false);
@@ -37,8 +38,24 @@ export function TVQueueDisplay({ clinic, initialAppts }: TVQueueDisplayProps) {
     return () => clearInterval(interval);
   }, []);
 
-  // Realtime Supabase Subscription
+  // Realtime Supabase Subscription + Safe 10s Polling Fallback
   useEffect(() => {
+    if (isPreview) return;
+
+    const refreshQueue = async () => {
+      try {
+        const res = await fetch(`/api/clinic/${clinic.slug}/tv-queue`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.appointments)) {
+            setAppts(data.appointments);
+          }
+        }
+      } catch (err) {
+        console.error("Failed to refresh TV queue:", err);
+      }
+    };
+
     const supabase = createClient();
     const channel = supabase
       .channel(`tv_queue_${clinic.id}`)
@@ -50,27 +67,17 @@ export function TVQueueDisplay({ clinic, initialAppts }: TVQueueDisplayProps) {
           table: "appointments",
           filter: `clinic_id=eq.${clinic.id}`,
         },
-        async () => {
-          // Refetch today's queue
-          try {
-            const res = await fetch(`/api/clinic/${clinic.slug}/tv-queue`);
-            if (res.ok) {
-              const data = await res.json();
-              if (Array.isArray(data.appointments)) {
-                setAppts(data.appointments);
-              }
-            }
-          } catch (err) {
-            console.error("Failed to refresh TV queue:", err);
-          }
-        }
+        refreshQueue
       )
       .subscribe();
 
+    const pollInterval = setInterval(refreshQueue, 10000);
+
     return () => {
+      clearInterval(pollInterval);
       supabase.removeChannel(channel);
     };
-  }, [clinic.id, clinic.slug]);
+  }, [clinic.id, clinic.slug, isPreview]);
 
   // Derive Serving & Waiting
   const nowServing = appts.find(
@@ -119,13 +126,42 @@ export function TVQueueDisplay({ clinic, initialAppts }: TVQueueDisplayProps) {
     }
   };
 
+  const handlePreviewAdvance = () => {
+    setAppts((prev) => {
+      const currentIdx = prev.findIndex((a) => a.status === "in_consultation");
+      const nextIdx = prev.findIndex(
+        (a, idx) => idx > currentIdx && (a.status === "checked_in" || a.status === "confirmed")
+      );
+      if (nextIdx === -1) {
+        return prev.map((a, idx) => ({
+          ...a,
+          status: idx === 0 ? "in_consultation" : idx === 1 ? "checked_in" : idx === 4 ? "completed" : "confirmed",
+        })) as Appointment[];
+      }
+      return prev.map((a, idx) => {
+        if (idx === currentIdx) return { ...a, status: "completed" };
+        if (idx === nextIdx) return { ...a, status: "in_consultation" };
+        return a;
+      }) as Appointment[];
+    });
+  };
+
   const themeColor = clinic.themeColor || "#0ea5e9";
 
   return (
     <div className="fixed inset-0 z-[100] bg-slate-950 text-white font-sans flex flex-col justify-between overflow-hidden select-none">
       {/* Top Header Bar */}
-      <header className="h-20 sm:h-24 px-8 border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md flex items-center justify-between">
-        <div className="flex items-center gap-4">
+      <header className="h-20 sm:h-24 px-4 sm:px-8 border-b border-slate-800/80 bg-slate-900/60 backdrop-blur-md flex items-center justify-between gap-2">
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+          {isPreview && (
+            <button
+              type="button"
+              onClick={handlePreviewAdvance}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold hover:bg-emerald-500/30 transition-colors cursor-pointer shrink-0"
+            >
+              Demo Preview • Call Next Token →
+            </button>
+          )}
           {clinic.logoUrl ? (
             <img
               src={clinic.logoUrl}

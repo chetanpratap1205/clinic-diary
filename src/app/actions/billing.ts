@@ -48,9 +48,9 @@ export async function recordOfflinePaymentAction({
       .returning();
 
     // 2. Calculate subscription period
-    let periodEnd = addMonths(now, 3);
-    if (planId === "yearly") {
-      periodEnd = addYears(now, 1);
+    let periodEnd = addYears(now, 1);
+    if (planId === "quarterly") {
+      periodEnd = addMonths(now, 3);
     } else if (planId === "monthly") {
       periodEnd = addMonths(now, 1);
     }

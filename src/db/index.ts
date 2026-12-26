@@ -34,8 +34,6 @@ export const pool =
     allowExitOnIdle: true, // Allow Node process to exit cleanly if only idle connections are left
   });
 
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.__arenaNextJsPostgresqlPool = pool;
-}
+globalForDb.__arenaNextJsPostgresqlPool = pool;
 
 export const db = drizzle(pool);
